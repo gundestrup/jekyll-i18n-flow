@@ -43,3 +43,7 @@ jobs:
 
       - name: Publish to RubyGems
         uses: rubygems/release-gem@2654a0fe0dc39725c07fe84d7fe863a084f2424e # v1.5.0
+        with:
+          # RubyGems account that owns the gem. Required for the first push
+          # through a pending trusted publisher.
+          owner: "11503"
