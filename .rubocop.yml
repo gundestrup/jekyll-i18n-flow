@@ -1,0 +1,53 @@
+AllCops:
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 3.3
+
+plugins:
+  - rubocop-minitest
+
+Style/Documentation:
+  Enabled: false
+
+Style/StringLiterals:
+  EnforcedStyle: double_quotes
+
+# %{name} is the placeholder format of the locale files
+Style/FormatStringToken:
+  Enabled: false
+
+Layout/LineLength:
+  Max: 100
+
+# Bundler-style hyphenated gem entrypoint
+Naming/FileName:
+  Exclude:
+    - lib/jekyll-i18n-flow.rb
+
+Metrics/AbcSize:
+  Exclude:
+    - test/**/*
+
+Metrics/BlockLength:
+  Exclude:
+    - "*.gemspec"
+    - test/**/*
+
+Metrics/ClassLength:
+  Exclude:
+    - test/**/*
+
+Metrics/CyclomaticComplexity:
+  Exclude:
+    - test/**/*
+
+Metrics/MethodLength:
+  Exclude:
+    - test/**/*
+
+Metrics/PerceivedComplexity:
+  Exclude:
+    - test/**/*
+
+Minitest/MultipleAssertions:
+  Enabled: false

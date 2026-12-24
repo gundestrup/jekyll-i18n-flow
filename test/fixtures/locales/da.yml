@@ -1,0 +1,5 @@
+search: Søg
+min_chars: Skriv mindst %{count} tegn.
+results:
+  one: 1 resultat
+  other: "%{count} resultater"

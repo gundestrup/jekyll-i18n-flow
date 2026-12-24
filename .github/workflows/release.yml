@@ -1,0 +1,45 @@
+name: Release gem
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    name: Build and publish RubyGem
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+        with:
+          bundler-cache: true
+          # no ruby-version: — setup-ruby reads .ruby-version (single source)
+
+      - name: Install Semgrep
+        run: pipx install semgrep==1.182.0
+
+      - name: Verify version and run release checks
+        run: |
+          test "v$(bundle exec rake version:show)" = "$GITHUB_REF_NAME"
+          bundle exec rake version:pre_release
+
+      - name: Upload gem to GitHub release
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
+        with:
+          files: "*.gem"
+
+      - name: Publish to RubyGems
+        uses: rubygems/release-gem@2654a0fe0dc39725c07fe84d7fe863a084f2424e # v1.5.0

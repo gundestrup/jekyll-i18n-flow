@@ -1,0 +1,6 @@
+search: Search
+read_more: Read more
+min_chars: Type at least %{count} characters.
+results:
+  one: 1 result
+  other: "%{count} results"
